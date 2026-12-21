@@ -1,0 +1,7 @@
+node_modules/
+output/
+bot-state.json
+*-state.json
+agent-private.json
+*private*.json
+.env
