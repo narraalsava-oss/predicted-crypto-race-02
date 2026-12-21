@@ -37,6 +37,21 @@ from a private JSON file outside the repo and is never committed or printed.
 The sandbox entrypoint `main.ts` only copies the signed bind receipt
 `PREDICTED.json` to `/output/PREDICTED.json`, byte-identical.
 
+## Risk controls
+
+- **Long/flat only** BTC/ETH/SOL — never short, never leveraged.
+- **Exposure cap**: total target $15k–$35k of the $100k paper equity,
+  momentum-scaled; a symbol only gets a target while its momentum is
+  non-negative.
+- **Sliced, tagged orders**: entries move part-way to target per tick and
+  every race order is tagged `mf1.<commit8>.<n>`.
+- **Profit-lock +$220**: flatten everything and stop for the window.
+- **Trailing lock**: once peak P&L reaches +$120, a fall back to +$60
+  flattens everything and stops.
+- **Drawdown guard −$180**: flatten everything and stop.
+- **Hard time flatten** at 20:30Z on 22 Dec 2026, so the deadline reading
+  sees cash rather than mark-to-market risk.
+
 ## Run it
 
 ```sh
